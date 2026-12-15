@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damoa Employment | 다모아직업소개소</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: #f3f6fb;
+      color: #162032;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e8f0fe;
+      color: #1a56db;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .sub { font-size: 13px; color: #526071; margin-bottom: 14px; }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lang-btn {
+      border: 1.5px solid #d9e2ec;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #162032;
+    }
+    .lang-btn.active {
+      border-color: #1a56db;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .section-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .preview-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button.action {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: #1a56db; color: #fff; }
+    .btn-call { background: #0f766e; color: #fff; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-weight: 700; font-size: 14px; padding: 12px; }
+    .info-line { font-size: 13px; color: #334155; margin-top: 6px; }
+    .copied { font-size: 12px; color: #0f766e; font-weight: 700; margin-top: 6px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">YESAN, CHUNGNAM · DAMOA EMPLOYMENT</div>
+      <h1 id="t-title">Damoa Employment Agency (다모아직업소개소)</h1>
+      <p class="sub" id="t-sub">Farm · Construction · Demolition · Scaffolding · Restaurant Jobs</p>
+      <div class="lang-grid" id="langGrid"></div>
+      <div class="info-line" id="t-jobs"></div>
+      <div class="info-line" id="t-addr"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" id="t-form-title">Quick Job Application Message</div>
+      <div class="field">
+        <label id="l-name" for="f-name">1) Name &amp; Phone</label>
+        <input id="f-name" type="text" placeholder="Hong Gil-dong / 010-0000-0000" oninput="renderPreview()" />
+      </div>
+      <div class="field">
+        <label id="l-area" for="f-area">2) Area &amp; Car</label>
+        <input id="f-area" type="text" placeholder="Yesan / Has car or No car" oninput="renderPreview()" />
+      </div>
+      <div class="field">
+        <label id="l-visa" for="f-visa">3) Visa Type</label>
+        <input id="f-visa" type="text" placeholder="E-9, H-2, F-4, F-5, etc." oninput="renderPreview()" />
+      </div>
+      <div class="field">
+        <label id="l-job" for="f-job">4) Job &amp; Start Date</label>
+        <input id="f-job" type="text" placeholder="Farm / Tomorrow" oninput="renderPreview()" />
+      </div>
+
+      <div class="preview-box" id="previewBox"></div>
+      <div class="btn-row">
+        <button class="action btn-primary" id="btn-copy" onclick="copyMsg()">Copy Message</button>
+        <a class="btn-call" id="btn-call" href="tel:041-332-8888">Call 041-332-8888</a>
+      </div>
+      <div class="copied" id="copyStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    const LANGS = [
+      { code: "en", flag: "🇺🇸", label: "English", title: "Damoa Employment (다모아직업소개소)", sub: "Legal Visa Welcome · Yesan-gun, Chungnam", jobs: "Jobs: Farm, Construction, Demolition, Scaffolding, Restaurant", addr: "Office: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | Tel: 041-332-8888 / 010-9803-9997", form: "Quick Job Application", f1: "1) Name & Phone", f2: "2) Area & Car", f3: "3) Visa Type", f4: "4) Job & Start Date", copy: "Copy for KakaoTalk", call: "Call 041-332-8888", copied: "Copied! Paste it into KakaoTalk chat.", header: "[Damoa Job Application]" },
+      { code: "vi", flag: "🇻🇳", label: "Tiếng Việt", title: "Trung tâm Việc làm Damoa (다모아직업소개소)", sub: "Chào mừng visa hợp pháp · Yesan, Chungnam", jobs: "Công việc: Nông nghiệp, Xây dựng, Phá dỡ, Giàn giáo, Nhà hàng", addr: "Địa chỉ: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | ĐT: 041-332-8888 / 010-9803-9997", form: "Đăng ký tìm việc nhanh", f1: "1) Họ tên & SĐT", f2: "2) Khu vực & Xe đi lại", f3: "3) Loại Visa", f4: "4) Công việc & Ngày làm", copy: "Sao chép gửi KakaoTalk", call: "Gọi 041-332-8888", copied: "Đã sao chép! Hãy dán vào chat KakaoTalk.", header: "[Đăng ký tìm việc Damoa]" },
+      { code: "th", flag: "🇹🇭", label: "ภาษาไทย", title: "ศูนย์จัดหางานดาโมอา (다모아직업소개소)", sub: "ยินดีรับวีซ่าถูกกฎหมาย · เยซาน ชุงนัม", jobs: "ประเภทงาน: เกษตร ก่อสร้าง รื้อถอน นั่งร้าน ร้านอาหาร", addr: "ที่อยู่: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | โทร: 041-332-8888 / 010-9803-9997", form: "กรอกข้อมูลสมัครงาน", f1: "1) ชื่อ-นามสกุล & เบอร์โทร", f2: "2) ที่อยู่ & มีรถหรือไม่", f3: "3) ประเภทวีซ่า", f4: "4) งานที่สนใจ & วันเริ่มงาน", copy: "คัดลอกส่ง KakaoTalk", call: "โทร 041-332-8888", copied: "คัดลอกแล้ว! วางในแชท KakaoTalk ได้เลย", header: "[ใบสมัครงาน ดาโมอา]" },
+      { code: "zh", flag: "🇨🇳", label: "中文", title: "Damoa劳务介绍所 (다모아직업소개소)", sub: "欢迎合法签证 · 忠南礼山郡吾可面", jobs: "工种：农业、建筑、拆除、脚手架、餐厅", addr: "地址：忠南礼山郡吾可面吾可中央路90号1楼104室 | 电话：041-332-8888 / 010-9803-9997", form: "快速求职信息填写", f1: "1) 姓名与电话", f2: "2) 居住地与是否有车", f3: "3) 签证类型", f4: "4) 意向工种与开始日期", copy: "复制发送到 KakaoTalk", call: "拨打 041-332-8888", copied: "已复制！请粘贴到 KakaoTalk 聊天框。", header: "[Damoa 求职信息]" },
+      { code: "my", flag: "🇲🇲", label: "မြန်မာ", title: "Damoa အလုပ်အကိုင်ရှာဖွေရေး (다모아직업소개소)", sub: "တရားဝင်ဗီဇာများ ကြိုဆိုပါသည် · ယယ်ဆန်", jobs: "အလုပ်အကိုင်: စိုက်ပျိုးရေး၊ ဆောက်လုပ်ရေး၊ ဖြိုဖျက်ရေး၊ ငြမ်းဆင်၊ စားသောက်ဆိုင်", addr: "လိပ်စာ: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | ဖုန်း: 041-332-8888 / 010-9803-9997", form: "အလုပ်လျှောက်ရန် အချက်အလက်", f1: "1) အမည်နှင့် ဖုန်းနံပါတ်", f2: "2) နေရပ်နှင့် ကားရှိ/မရှိ", f3: "3) ဗီဇာအမျိုးအစား", f4: "4) လုပ်လိုသောအလုပ်နှင့် စမည့်ရက်", copy: "KakaoTalk သို့ ကူးယူမည်", call: "ဖုန်းခေါ်ရန် 041-332-8888", copied: "ကူးယူပြီးပါပြီ! KakaoTalk တွင် ထည့်ပို့ပါ။", header: "[Damoa အလုပ်လျှောက်လွှာ]" },
+      { code: "ru", flag: "🇷🇺", label: "Русский", title: "Агентство занятости Damoa (다모아직업소개소)", sub: "Легальные визы · Есан, Чхунчхон-Намдо", jobs: "Работа: Сельское хозяйство, Стройка, Демонтаж, Леса, Ресторан", addr: "Адрес: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | Тел: 041-332-8888 / 010-9803-9997", form: "Быстрая заявка на работу", f1: "1) Имя и телефон", f2: "2) Район и наличие авто", f3: "3) Тип визы", f4: "4) Работа и дата выхода", copy: "Копировать для KakaoTalk", call: "Позвонить 041-332-8888", copied: "Скопировано! Вставьте в чат KakaoTalk.", header: "[Заявка в Damoa]" },
+      { code: "uz", flag: "🇺🇿", label: "O'zbek", title: "Damoa Ishga Joylashtirish (다모아직업소개소)", sub: "Qonuniy vizalar · Yesan, Janubiy Koreya", jobs: "Ishlar: Qishloq xo'jaligi, Qurilish, Buzish, Iskala, Restoran", addr: "Manzil: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | Tel: 041-332-8888 / 010-9803-9997", form: "Tezkor ish anketasi", f1: "1) Ism va telefon", f2: "2) Hudud va mashina bor/yo'q", f3: "3) Viza turi", f4: "4) Ish turi va boshlash sanasi", copy: "KakaoTalk uchun nusxalash", call: "Qo'ng'iroq 041-332-8888", copied: "Nusxalandi! KakaoTalk chatiga joylang.", header: "[Damoa Ish arizasi]" },
+      { code: "ne", flag: "🇳🇵", label: "नेपाली", title: "Damoa रोजगार एजेन्सी (다모아직업소개소)", sub: "कानुनी भिसा स्वागत छ · येसान, छुङनाम", jobs: "कामहरू: कृषि, निर्माण, भत्काउने, स्क्याफोल्डिङ, रेस्टुरेन्ट", addr: "ठेगाना: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | फोन: 041-332-8888 / 010-9803-9997", form: "छिटो काम आवेदन फारम", f1: "1) नाम र फोन नम्बर", f2: "2) क्षेत्र र गाडी छ/छैन", f3: "3) भिसा प्रकार", f4: "4) काम र सुरु हुने मिति", copy: "KakaoTalk मा कपी गर्नुहोस्", call: "कल गर्नुहोस् 041-332-8888", copied: "कपी भयो! KakaoTalk मा टाँस्नुहोस्।", header: "[Damoa काम विवरण]" },
+      { code: "km", flag: "🇰🇭", label: "ភាសាខ្មែរ", title: "ភ្នាក់ងារការងារ Damoa (다모아직업소개소)", sub: "ស្វាគមន៍វីសាស្របច្បាប់ · យេសាន", jobs: "ការងារ៖ កសិកម្ម សំណង់ រុះរើ រន្ទា ភោជនីយដ្ឋាន", addr: "អាសយដ្ឋាន៖ 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | ទូរស័ព្ទ៖ 041-332-8888 / 010-9803-9997", form: "បំពេញព័ត៌មានស្វែងរកការងារ", f1: "1) ឈ្មោះ និងលេខទូរស័ព្ទ", f2: "2) តំបន់ និងមានឡានឬអត់", f3: "3) ប្រភេទវីសា", f4: "4) ការងារ និងថ្ងៃចាប់ផ្តើម", copy: "ចម្លងសម្រាប់ KakaoTalk", call: "ហៅ 041-332-8888", copied: "បានចម្លង! ផ្តិតភ្ជាប់ក្នុង KakaoTalk។", header: "[ពាក្យស្វែងរកការងារ Damoa]" },
+      { code: "id", flag: "🇮🇩", label: "Indonesia", title: "Agen Kerja Damoa (다모아직업소개소)", sub: "Visa resmi diterima · Yesan, Chungnam", jobs: "Kerja: Pertanian, Konstruksi, Pembongkaran, Perancah, Restoran", addr: "Alamat: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | Telp: 041-332-8888 / 010-9803-9997", form: "Formulir Lamaran Cepat", f1: "1) Nama & No. HP", f2: "2) Lokasi & Punya Mobil/Tidak", f3: "3) Jenis Visa", f4: "4) Pekerjaan & Tanggal Mulai", copy: "Salin ke KakaoTalk", call: "Telepon 041-332-8888", copied: "Tersalin! Tempelkan di chat KakaoTalk.", header: "[Lamaran Kerja Damoa]" },
+      { code: "tl", flag: "🇵🇭", label: "Filipino", title: "Damoa Employment (다모아직업소개소)", sub: "Legal na visa welcome · Yesan, Chungnam", jobs: "Trabaho: Bukid, Construction, Demolition, Scaffolding, Restaurant", addr: "Address: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | Tel: 041-332-8888 / 010-9803-9997", form: "Mabilisang Info sa Trabaho", f1: "1) Pangalan & Numero", f2: "2) Lugar & May Sasakyan", f3: "3) Uri ng Visa", f4: "4) Trabaho & Simula", copy: "Kopyahin para sa KakaoTalk", call: "Tawagan 041-332-8888", copied: "Nakopya na! I-paste sa KakaoTalk.", header: "[Damoa Job Info]" },
+      { code: "mn", flag: "🇲🇳", label: "Монгол", title: "Damoa Хөдөлмөр зуучлал (다모아직업소개소)", sub: "Хүчинтэй визтэй хүмүүсийг урьж байна · Есан", jobs: "Ажил: Хөдөө аж ахуй, Барилга, Буулгалт, Шат, Ресторан", addr: "Хаяг: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | Утас: 041-332-8888 / 010-9803-9997", form: "Ажлын хүсэлт илгээх", f1: "1) Нэр ба Утас", f2: "2) Байршил ба Машинтай эсэх", f3: "3) Визний төрөл", f4: "4) Ажил ба Эхлэх өдөр", copy: "KakaoTalk руу хуулах", call: "Залгах 041-332-8888", copied: "Хууллаа! KakaoTalk чатад буулгана уу.", header: "[Damoa Ажлын хүсэлт]" },
+      { code: "si", flag: "🇱🇰", label: "සිංහල", title: "Damoa රැකියා ආයතනය (다모아직업소개소)", sub: "නීත්‍යානුකූල වීසා පිළිගනී · යෙසාන්", jobs: "රැකියා: කෘෂිකර්ම, ඉදිකිරීම්, කඩා ඉවත් කිරීම, පලංචි, ආපනශාලා", addr: "ලිපිනය: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | දුරකථන: 041-332-8888 / 010-9803-9997", form: "ඉක්මන් රැකියා විස්තර", f1: "1) නම සහ දුරකථන අංකය", f2: "2) ප්‍රදේශය සහ වාහනයක් තිබේද", f3: "3) වීසා වර්ගය", f4: "4) රැකියාව සහ ආරම්භක දිනය", copy: "KakaoTalk වෙත පිටපත් කරන්න", call: "අමතන්න 041-332-8888", copied: "පිටපත් කළා! KakaoTalk හි අලවන්න.", header: "[Damoa රැකියා විස්තර]" },
+      { code: "bn", flag: "🇧🇩", label: "বাংলা", title: "Damoa নিয়োগ সংস্থা (다모아직업소개소)", sub: "বৈধ ভিসা স্বাগতম · ইয়েসান, চুংনাম", jobs: "কাজ: কৃষি, নির্মাণ, ভাঙা, স্ক্যাফোল্ডিং, রেস্তোরাঁ", addr: "ঠিকানা: 90 Ogajungang-ro, 1F #104, Oga-myeon, Yesan-gun | ফোন: 041-332-8888 / 010-9803-9997", form: "দ্রুত কাজের তথ্য দিন", f1: "1) নাম ও ফোন নম্বর", f2: "2) এলাকা ও গাড়ি আছে কিনা", f3: "3) ভিসার ধরন", f4: "4) কাজ ও শুরুর তারিখ", copy: "KakaoTalk-এ কপি করুন", call: "কল করুন 041-332-8888", copied: "কপি হয়েছে! KakaoTalk চ্যাটে পেস্ট করুন।", header: "[Damoa কাজের তথ্য]" }
+    ];
+
+    let current = LANGS[0];
+
+    function renderButtons() {
+      const grid = document.getElementById("langGrid");
+      grid.innerHTML = "";
+      LANGS.forEach((l) => {
+        const btn = document.createElement("button");
+        btn.className = "lang-btn" + (l.code === current.code ? " active" : "");
+        btn.innerHTML = `<span>${l.flag}</span><span>${l.label}</span>`;
+        btn.onclick = () => { current = l; applyLang(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function applyLang() {
+      document.getElementById("t-title").textContent = current.title;
+      document.getElementById("t-sub").textContent = current.sub;
+      document.getElementById("t-jobs").textContent = current.jobs;
+      document.getElementById("t-addr").textContent = current.addr;
+      document.getElementById("t-form-title").textContent = current.form;
+      document.getElementById("l-name").textContent = current.f1;
+      document.getElementById("l-area").textContent = current.f2;
+      document.getElementById("l-visa").textContent = current.f3;
+      document.getElementById("l-job").textContent = current.f4;
+      document.getElementById("btn-copy").textContent = current.copy;
+      document.getElementById("btn-call").textContent = current.call;
+      document.getElementById("copyStatus").textContent = "";
+      renderButtons();
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const v1 = document.getElementById("f-name").value.trim() || "-";
+      const v2 = document.getElementById("f-area").value.trim() || "-";
+      const v3 = document.getElementById("f-visa").value.trim() || "-";
+      const v4 = document.getElementById("f-job").value.trim() || "-";
+      document.getElementById("previewBox").textContent =
+        `${current.header}\n` +
+        `${current.f1}: ${v1}\n` +
+        `${current.f2}: ${v2}\n` +
+        `${current.f3}: ${v3}\n` +
+        `${current.f4}: ${v4}`;
+    }
+
+    function copyMsg() {
+      const text = document.getElementById("previewBox").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyStatus").textContent = current.copied;
+      });
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
